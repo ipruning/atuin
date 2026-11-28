@@ -217,6 +217,11 @@ regex-syntax.opt-level = 3
 aho-corasick.opt-level = 3
 memchr.opt-level = 3
 
+# Keep release builds (including proc-macro dylibs) unstripped so macOS 27 dyld
+# does not reject mis-aligned LINKEDIT string pools during `cargo install`.
+[profile.release]
+strip = "none"
+
 # The profile that 'cargo dist' will build with
 [profile.dist]
 inherits = "release"
